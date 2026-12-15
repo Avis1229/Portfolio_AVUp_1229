@@ -5,6 +5,8 @@ import VisionUgvImg from "@/assets/projects/vision_ugv.png";
 import UniversalAiImg from "@/assets/projects/universal_ai.png";
 import EwasteImg from "@/assets/projects/ewaste.png";
 import ResumeAnalyzerImg from "@/assets/projects/resume_analyzer.png";
+import CivicGuardImg from "@/assets/projects/civicguard_crowd_monitor.png";
+import RituChakraImg from "@/assets/projects/rituchakra.jpg";
 
 const projects = [
   {
@@ -46,7 +48,28 @@ const projects = [
     tags: ["Python", "NLP", "Machine Learning"],
     githubUrl: "https://github.com/Avis1229/AI_Resume_Analyzer",
     huggingFaceUrl: "https://huggingface.co/spaces/Avis1229/AI-Resume-Analyzer",
-  }
+  },
+  {
+    id: 5,
+    title: "CivicGuard: AI Crowd Monitor",
+    subtitle: "Edge AI & Smart City Platform • Team Gandharvas",
+    description:
+      "Engineered an edge-native, privacy-preserving crowd analytics and public signage platform using YOLOv8 Nano on Raspberry Pi 4. Features bidirectional tripwire footfall counting, automated Gaussian face blur for GDPR compliance, and a 4-tier Flask architecture serving a CCTV HUD, USB smartphone kiosk display, citizen portal, and admin console (94.2% benchmark accuracy).",
+    image: CivicGuardImg,
+    tags: ["Python", "YOLOv8", "Flask", "OpenCV", "Raspberry Pi"],
+    githubUrl: "https://github.com/Avis1229/Crowd_Monitoring_System_-Gandharvas-",
+  },
+  {
+    id: 6,
+    title: "RituChakra: Field Shift",
+    subtitle: "1st Prize Winner 🏆 • NASA Space Apps Challenge 2026 • Team Gandharvas",
+    description:
+      "Built a climate-smart crop rotation decision-support platform fusing NASA POWER & SMAP Earth observations with an ESP32 Village Community Weather Node (α = 0.75 spatial downscaling, >65% MAE reduction). Powered by Scikit-Learn & XGBoost tabular inference (<2ms) and a 4-tab Streamlit + Plotly dashboard generating 3 actionable crop rotation strategies.",
+    image: RituChakraImg,
+    tags: ["Python", "NASA POWER API", "Scikit-Learn", "XGBoost", "Streamlit", "ESP32"],
+    demoUrl: "https://ritu-chakra-clone.onrender.com/",
+    githubUrl: "https://github.com/Avis1229/RituChakra_Gandharvas",
+  },
 ];
 
 export const ProjectsSection = () => {
@@ -64,12 +87,25 @@ export const ProjectsSection = () => {
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
-          {projects.map((project) => (
-            <div
-              key={project.id}
-              className="group bg-card rounded-lg overflow-hidden shadow-xs card-hover flex flex-col"
-            >
-              <div className="h-64 overflow-hidden shrink-0">
+          {projects.map((project) => {
+            const hasLiveDemo = project.demoUrl && project.demoUrl !== "#";
+            return (
+              <div
+                key={project.id}
+                className={`group relative bg-card rounded-lg overflow-hidden shadow-xs card-hover flex flex-col ${
+                  hasLiveDemo ? "cursor-pointer" : ""
+                }`}
+              >
+                {hasLiveDemo && (
+                  <a
+                    href={project.demoUrl}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    aria-label={`Open ${project.title} live demo`}
+                    className="absolute inset-0 z-10"
+                  />
+                )}
+                <div className="h-64 overflow-hidden shrink-0">
                 <img
                   src={project.image}
                   alt={project.title}
@@ -98,7 +134,7 @@ export const ProjectsSection = () => {
                 <p className="text-muted-foreground text-sm mb-4 grow">
                   {project.description}
                 </p>
-                <div className="flex justify-between items-center mt-auto">
+                <div className="flex justify-between items-center mt-auto relative z-20">
                   <div className="flex space-x-4 items-center">
                     {project.demoUrl && project.demoUrl !== "#" && (
                       <a
@@ -137,7 +173,8 @@ export const ProjectsSection = () => {
                 </div>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
 
         <div className="text-center mt-12">
